@@ -270,4 +270,5 @@ enum class PhoneTab(val label: String, val emoji: String) {
     MARKET("Market", "📈"),
     JOBS("Jobs", "🌲"),
     COVERAGE("Map", "🗺️"),
+    WALLET("Base", "🔵"),
 }

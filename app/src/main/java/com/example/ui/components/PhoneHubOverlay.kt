@@ -57,6 +57,7 @@ fun PhoneHubOverlay(
     onClose: () -> Unit,
     onGoHome: () -> Unit,
     onSelectTab: (PhoneTab) -> Unit,
+    walletContent: @Composable () -> Unit,
     onCyclePov: () -> Unit,
     onBuyVehicle: (String) -> Unit,
     onSpawnVehicle: (String, Boolean) -> Unit,
@@ -200,6 +201,9 @@ fun PhoneHubOverlay(
                             PhoneAppIcon("🌲", "Mill Job", "\$145 / log", ChinookGold, Modifier.weight(1f)) { onSelectTab(PhoneTab.JOBS) }
                             PhoneAppIcon("🗺️", "Map", "${ui.coverage.totalDriven}/${ui.coverage.totalSegments}", BowCyan, Modifier.weight(1f)) { onSelectTab(PhoneTab.COVERAGE) }
                         }
+                        Row(modifier = Modifier.fillMaxWidth()) {
+                            PhoneAppIcon("🔵", "Base Wallet", "Testnet • View only", BowCyan, Modifier.weight(1f)) { onSelectTab(PhoneTab.WALLET) }
+                        }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             PhoneAppIcon(
                                 emoji = if (ui.inVehicle) ui.vehiclePov.emoji else ui.footPov.emoji,
@@ -254,6 +258,7 @@ fun PhoneHubOverlay(
 
                     // Active App Screen
                     when (ui.activePhoneTab) {
+                        PhoneTab.WALLET -> walletContent()
                         PhoneTab.GARAGE -> GarageTabContent(ui, onBuyVehicle, onSpawnVehicle, onGarageCommand, onUseEpochService, onAdvanceEpoch)
                         PhoneTab.ARMORY -> ArmoryTabContent(
                             ui = ui,
