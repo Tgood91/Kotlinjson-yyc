@@ -1,0 +1,6 @@
+{
+  "name": "Calgary GTA",
+  "description": "Grand Theft Calgary 403/YYC open-world driving and life game with 57 vehicles including JDM legends, dynamic economy, customizable gear, shops, and Mount 770 Lumber Mill.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
