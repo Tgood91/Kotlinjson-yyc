@@ -100,9 +100,13 @@ class BaseChainTest {
     }
 
     @Test fun `the tab shows balances`() {
-        val state = WalletUiState(address = player, wallet = WalletSnapshot(BigInteger.TEN.pow(18), BigInteger("5250000")))
+        val state = WalletUiState(
+            address = player,
+            wallet = WalletSnapshot(BigInteger.TEN.pow(18), BigInteger("5250000")),
+            escrow = EscrowSnapshot(paused = false, reserveMicro = BigInteger("7000000"), cashedOutToday = BigInteger("2400")),
+        )
         compose.setContent { WalletTabContent(state, {}, {}, {}) }
         compose.onNodeWithText("5.25").assertIsDisplayed()
-        compose.onNodeWithText("Not deployed yet").assertIsDisplayed()
+        compose.onNodeWithText("2400 / 20000 Silver").assertIsDisplayed()
     }
 }

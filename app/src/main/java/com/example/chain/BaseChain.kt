@@ -18,8 +18,8 @@ object BaseSepolia {
     const val EXPLORER = "https://sepolia.basescan.org"
     const val USDC = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
 
-    /** SilverEscrow. Fill in after the contracts are deployed; the app shows "not deployed" until then. */
-    const val SILVER_ESCROW = ""
+    /** SilverEscrow, deployed 2026-12-22. */
+    const val SILVER_ESCROW = "0x77Ddf76EBC946Ac570701FcE04d73caD463afa3c"
 }
 
 data class WalletSnapshot(val ethWei: BigInteger, val usdcMicro: BigInteger)
