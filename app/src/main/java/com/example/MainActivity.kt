@@ -13,8 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.GameViewModel
+import com.example.ui.WalletViewModel
 import com.example.ui.components.GameHudOverlay
 import com.example.ui.components.PhoneHubOverlay
+import com.example.ui.components.tabs.WalletTabContent
 import com.example.ui.screens.GameCanvas
 import com.example.ui.screens.TitleScreen
 import com.example.ui.screens.WeaponWorkbenchScreen
@@ -93,6 +95,11 @@ class MainActivity : ComponentActivity() {
                             onClose = { vm.togglePhone(open = false) },
                             onGoHome = vm::showPhoneHome,
                             onSelectTab = vm::selectPhoneTab,
+                            walletContent = {
+                                val walletVm: WalletViewModel = viewModel()
+                                val wallet by walletVm.uiState.collectAsStateWithLifecycle()
+                                WalletTabContent(wallet, walletVm::watch, walletVm::refresh, walletVm::forget)
+                            },
                             onCyclePov = vm::cyclePov,
                             onBuyVehicle = vm::buyVehicle,
                             onSpawnVehicle = vm::spawnVehicle,
